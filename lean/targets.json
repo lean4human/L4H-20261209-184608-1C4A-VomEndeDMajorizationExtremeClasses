@@ -24,6 +24,30 @@
           "value": "此题询问将保持 $D$ 的酉变换所关联的输出视为等价后，每个矩阵可达集的极点能否由有限个等价类描述。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes n equal to one, repeated positive weights, arbitrary total weight, and degenerate reachable sets. The citation extends the hypothetical target to the unique empty matrix by giving one representative.",
+        "correspondence": {
+          "conclusion": "For every such n, d and A, there exists a finite set such that every real extreme point of M_D(A) is related to one member by a unitary commuting with D.",
+          "correspondence": "Fin n fixes the two matrix axes and the vector index. The CPTP and diagonal-fixing equalities define reachability. Real extreme points and commuting-unitary witnesses encode exactly the finite number of orbits.",
+          "definitions": "A channel is a complex-linear completely positive trace-preserving endomorphism. M_D(A) consists of its possible outputs at A when it fixes D, and the quotient uses conjugation by unitaries commuting with D.",
+          "hypotheses": "For each positive finite n, d is an arbitrary entrywise positive real vector and D is its diagonal matrix. A is an arbitrary complex square matrix of dimension n.",
+          "reviewer": "site-review-FK_KHr_H283geGAf2i2-6f52OPhDVEtatbz3C5C0OIc",
+          "scope": "This target covers the affirmative finiteness assertion in Section 5 on page 21. The fixed later refutation and the other outlook proposals are recorded at their own coordinates.",
+          "source_statement": "The final question in the unitary-equivalence paragraph of Section 5 asks whether M_D(A) has finitely many extreme points after factoring out the displayed unitary equivalents."
+        },
+        "dependencies": "The source uses the channel definition after Lemma 2.2, Definition 4.3 and its diagonal reduction, equation (9), and the real convexity in Theorem 4.10(i). The Lean target imports Mathlib for tensor amplification, matrices and extreme points.",
+        "domains": "Finite-dimensional complex matrix spaces are indexed by Fin n. The fixed diagonal is given by a real weight vector, and the underlying real scalar action defines extremality.",
+        "evidence": {
+          "audit_sha256": "9e09b13004d0bd6009b9ab0b73aac4a8f1c613a3b65977bcafaf5a5bf2b7a625",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5d4e58ace8af255030a997ead9cbdf0bb779b6b1916f7ad7244ea25979dae275"
+        },
+        "nonvacuity": "The identity channel witnesses reachability of A from itself for all allowed triples. In particular an input equal to D has a singleton reachable set, whose sole point is extreme.",
+        "preparer": "site-publication-357368627070adc3390cdc1a2468404bd801cd5b",
+        "reviewer": "site-review-FK_KHr_H283geGAf2i2-6f52OPhDVEtatbz3C5C0OIc",
+        "source_sha256": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae",
+        "target_digest": "576f5e1506ceb33ce3d850db0d7db34cd331e127ce40c46deee27047043ce46d"
+      },
       "source": {
         "authors": [
           "Frederik vom Ende"
@@ -34,7 +58,7 @@
         "revision": "357368627070adc3390cdc1a2468404bd801cd5b",
         "sha256": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "576f5e1506ceb33ce3d850db0d7db34cd331e127ce40c46deee27047043ce46d"
     }
   }
