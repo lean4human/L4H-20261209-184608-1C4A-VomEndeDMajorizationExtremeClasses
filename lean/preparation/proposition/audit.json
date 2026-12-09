@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one remains in scope. The matrix space at dimension zero has a single element and is handled separately in the citation.",
+      "clause": "parameters",
+      "conclusion": "Every allowed triple receives its own finite-representative obligation, with the representative set quantified only after A.",
+      "definitions": "The index type Fin n makes both matrix axes n-dimensional and identifies a weight vector with a real-valued function on those indices.",
+      "dependencies": "Section 4.1 supplies the diagonal reduction by unitary conjugation, which preserves the complex matrix domain and real convex structure.",
+      "hypotheses": "The target requires 0 < n and 0 < d i for each index i. No sum condition or matrix property is imposed on A.",
+      "nonvacuity": "For each positive n the constant weight vector one and every complex input matrix satisfy the domain and positivity requirements.",
+      "quantifiers": "The three universal binders range in order over finite dimensions, real weight vectors, and complex square input matrices.",
+      "scope_and_credit": "The arbitrary d and A on page 21 carry forward the finite-dimensional conventions of vom Ende’s original definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial amplification with Fin 0 acts on the unique empty matrix, so including m equal to zero imposes no extra condition.",
+      "clause": "cptp-channel",
+      "conclusion": "The conjunction requires complete positivity and equality between the output trace and the input trace for the same map.",
+      "definitions": "The arrow marked complex linear gives linearity, and the matrix-unit construction above the predicate implements the tensor product of T with the identity.",
+      "dependencies": "The predicate relies on the tensor-product linear map, matrix-unit reindexing and Mathlib positive semidefiniteness and trace.",
+      "hypotheses": "Positive semidefiniteness is required of the amplified input before positivity preservation is applied, while the trace clause applies to all matrices.",
+      "nonvacuity": "The identity map is complex linear, preserves positive semidefiniteness at every amplification, and preserves every trace.",
+      "quantifiers": "The channel condition ranges over every amplification dimension and every positive semidefinite block input, with trace preservation universally quantified over the original input space.",
+      "scope_and_credit": "The predicate uses the complete-positivity definition in Section 2, which addresses every amplification of an ordinary quantum channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When A is a complex multiple of D, linearity forces each channel image to be that same matrix, yielding a singleton reachable set.",
+      "clause": "reachable-set",
+      "conclusion": "The equality T A = X has the output direction X is D-majorized by A, as in the singleton specialization of equation (9).",
+      "definitions": "The target defines the singleton-input reachable set as the set of images T A of quantum channels that fix the diagonal associated with d.",
+      "dependencies": "Definition 4.3 fixes the direction of the channel and equation (9) identifies the paper’s notation M_D(A) with a singleton input set.",
+      "hypotheses": "The witness has the CPTP predicate and fixes the same positive diagonal D used for the outer scope of the question.",
+      "nonvacuity": "For any allowed inputs the identity channel sends A to itself and fixes D, so the reachable set always contains A.",
+      "quantifiers": "With n, d and the input A fixed, membership of any matrix X requires an existential witness T of the specified channel type.",
+      "scope_and_credit": "This clause uses the singleton case introduced by the paper for extreme-point analysis. Equation (9) also supplies the set-input map for the later continuity question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary witnesses reflexivity, and the relation still applies when D is scalar and the full unitary group commutes with it.",
+      "clause": "commuting-unitary-orbit",
+      "conclusion": "The two equalities give U D = D U and X = U Y U*. The paper writes the pair in reverse order, which is equivalent by using the inverse unitary.",
+      "definitions": "Membership in Matrix.unitaryGroup gives unitarity and star on a complex matrix gives its conjugate transpose.",
+      "dependencies": "Conjugation by a commuting unitary is a real-linear bijection on the reachable set by postcomposition of the channel with that conjugation and its inverse.",
+      "hypotheses": "The unitary must commute with the same diagonal D throughout. Repeated entries of d are allowed and can enlarge the group.",
+      "nonvacuity": "Each real extreme point belongs to an orbit and is related to itself. The identity and inverse preserve the fixed diagonal.",
+      "quantifiers": "For each extreme point the assertion chooses a representative and a single unitary witnessing the relation to that representative.",
+      "scope_and_credit": "The displayed relation in vom Ende’s outlook identifies precisely the fixed-D unitary orbits used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton reachable set has a unique extreme point, while a higher-dimensional set can have many such points.",
+      "clause": "real-extreme-points",
+      "conclusion": "The formal obligation covers all extreme points in the reachable set and counts their orbits under the stated group action.",
+      "definitions": "Set.extremePoints ℝ applies the real notion of convex extremality to complex matrices considered as a real vector space.",
+      "dependencies": "Lemma 4.4 uses real coefficients in the unit interval, and Theorem 4.10(i) confirms convexity of M_D(A).",
+      "hypotheses": "Every point being tested belongs to the reachable set, whose convexity in real coefficients follows from mixing channels.",
+      "nonvacuity": "For an allowed input A equal to a scalar multiple of D, the reachable set is a singleton and its sole point is extreme.",
+      "quantifiers": "The universal coverage condition applies to each X that is a member of the real extreme-point set for the fixed input.",
+      "scope_and_credit": "The author’s outlook asks about extreme points of M_D(A). Theorem 4.10(iv) discusses separate extreme points of the channel set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One representative suffices when the reachable set has a sole extreme point, and the same coverage condition applies to any finite number of classes.",
+      "clause": "finite-quotient",
+      "conclusion": "A finite quotient admits finitely many chosen representatives, and the displayed covering condition bounds the number of classes by the size of the finite set.",
+      "definitions": "A Finset is an explicit finite cover of the quotient by orbits. Discarding its entries outside all extreme orbits leaves representatives in the extreme set.",
+      "dependencies": "The equivalence with the quotient formulation uses the fixed-diagonal conjugation action, preservation of extreme points and finite choice of one point per class.",
+      "hypotheses": "An ambient entry whose orbit meets the extreme set is itself extreme because inverse commuting-unitary conjugation preserves reachability and real extremality.",
+      "nonvacuity": "The reachable set is nonempty by inclusion of A and is compact and convex by Theorem 4.10, with the singleton example giving an explicit extreme point.",
+      "quantifiers": "After fixing n, d and A, one finite set F must supply a representative for each extreme point, with the unitary allowed to vary with that point.",
+      "scope_and_credit": "The target is the affirmative proposition asked by Frederik vom Ende in 2020. The fixed TrureTuring declaration supplies a subsequent refutation in dimension two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5d4e58ace8af255030a997ead9cbdf0bb779b6b1916f7ad7244ea25979dae275",
+  "repository": "lean4human/L4H-20261209-184608-1C4A-VomEndeDMajorizationExtremeClasses",
+  "reviewer_operation": "site-review-FK_KHr_H283geGAf2i2-6f52OPhDVEtatbz3C5C0OIc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript’s statement and assumptions cover positive finite dimension, entrywise positive real weights, arbitrary complex input, the diagonal fixed point, the all-amplifications trace-preserving channel, singleton reachability, real extreme points, commuting-unitary equivalence, and finiteness of the quotient for every input triple. The six clauses bind the relevant manuscript excerpts to the corresponding Lean text. Theorem 4.9(ii) supplies the author’s reachability result. The higher-dimensional inequalities question and joint continuity question have their own source coordinates.",
+  "source_digest": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae",
+  "target_id": "proposition"
+}

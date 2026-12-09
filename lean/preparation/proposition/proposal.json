@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, every $d\\in\\mathbb{R}_{>0}^{n}$ and every $A\\in\\mathbb{C}^{n\\times n}$, set $D=\\operatorname{diag}(d)$",
+      "id": "parameters",
+      "lean_fragment": "  ∀ (n : ℕ), 0 < n →\n    ∀ (d : Fin n → ℝ), (∀ i, 0 < d i) →\n      ∀ A : Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A quantum channel is a complex-linear, completely positive, trace-preserving map.",
+      "id": "cptp-channel",
+      "lean_fragment": "def VomEndeDMajorization.IsCPTP {n : ℕ}\n    (T : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  (∀ (m : ℕ) ⦃X : Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ⦄,\n    X.PosSemidef → (VomEndeDMajorization.amplification T m X).PosSemidef) ∧\n  ∀ X, Matrix.trace (T X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$M_D(A)=\\{T(A)\\mid T:\\mathbb{C}^{n\\times n}\\to\\mathbb{C}^{n\\times n}\\text{ is a quantum channel and }T(D)=D\\}.$$",
+      "id": "reachable-set",
+      "lean_fragment": "def VomEndeDMajorization.majorizationSet {n : ℕ} (d : Fin n → ℝ)\n    (A : Matrix (Fin n) (Fin n) ℂ) : Set (Matrix (Fin n) (Fin n) ℂ) :=\n  {X | ∃ T : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ,\n    VomEndeDMajorization.IsCPTP T ∧ T A = X ∧\n      T (Matrix.diagonal (fun i => (d i : ℂ))) = Matrix.diagonal (fun i => (d i : ℂ))}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $M_D(A)$, identify $X$ and $Y$ if $X=UYU^*$ for some unitary $U$ with $UD=DU$.",
+      "id": "commuting-unitary-orbit",
+      "lean_fragment": "            ∃ Y ∈ F, ∃ U ∈ Matrix.unitaryGroup (Fin n) ℂ,\n              U * Matrix.diagonal (fun i => (d i : ℂ)) =\n                Matrix.diagonal (fun i => (d i : ℂ)) * U ∧\n              X = U * Y * star U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extremality is taken in the real vector space of complex matrices.",
+      "id": "real-extreme-points",
+      "lean_fragment": "          ∀ X ∈ Set.extremePoints ℝ (VomEndeDMajorization.majorizationSet d A),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the set of extreme points of $M_D(A)$ have finitely many equivalence classes for every such $n$, $d$ and $A$?",
+      "id": "finite-quotient",
+      "lean_fragment": "        ∃ F : Finset (Matrix (Fin n) (Fin n) ℂ),\n          ∀ X ∈ Set.extremePoints ℝ (VomEndeDMajorization.majorizationSet d A),\n            ∃ Y ∈ F, ∃ U ∈ Matrix.unitaryGroup (Fin n) ℂ,\n              U * Matrix.diagonal (fun i => (d i : ℂ)) =\n                Matrix.diagonal (fun i => (d i : ℂ)) * U ∧\n              X = U * Y * star U",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-357368627070adc3390cdc1a2468404bd801cd5b",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the complete finite quotient assertion. The prepared proof citation derives its negation from the fixed upstream declaration by extending a hypothetical affirmative answer to the trivial empty matrix case.",
+      "credit": "Frederik vom Ende posed the question in Section 5 of arXiv:2004.05613v4. His proof of Theorem 4.9(ii) establishes trace-one reachability from a minimum-weight basis state. The separately cited TrureTuring result formalizes a two-dimensional refutation of the finiteness assertion.",
+      "motivation": "Matrix D-majorization describes the outputs of channels preserving a positive matrix. The question asks whether factoring out their fixed-matrix unitary symmetry leaves finitely many extreme classes to analyze.",
+      "statement": "For every positive integer $n$, every $d\\in\\mathbb{R}_{>0}^{n}$ and every $A\\in\\mathbb{C}^{n\\times n}$, set $D=\\operatorname{diag}(d)$ and $$M_D(A)=\\{T(A)\\mid T:\\mathbb{C}^{n\\times n}\\to\\mathbb{C}^{n\\times n}\\text{ is a quantum channel and }T(D)=D\\}.$$\n\nOn $M_D(A)$, identify $X$ and $Y$ if $X=UYU^*$ for some unitary $U$ with $UD=DU$. Does the set of extreme points of $M_D(A)$ have finitely many equivalence classes for every such $n$, $d$ and $A$?",
+      "title": "Vom Ende’s finiteness question for extreme classes in matrix D-majorization"
+    },
+    "zh": {
+      "contribution": "形式化目标表达完整的极点等价类有限性命题。拟用证明引用固定上游结果，并把假设成立的正维命题补齐到平凡的零维情形，从而推出否定。",
+      "credit": "Frederik vom Ende 在 arXiv:2004.05613v4 第 5 节提出有限性问题，并在定理 4.9(ii) 的证明中给出迹为一时从最小权重基态出发的可达性。另引 TrureTuring 的固定声明为二维否证。",
+      "motivation": "矩阵 D-主序描述保持给定正定矩阵的量子信道所能到达的输出。原题询问将对易酉变换引起的等价输出取商后，是否只需分析有限个极点类。",
+      "statement": "对每个正整数 $n$、每个 $d\\in\\mathbb{R}_{>0}^{n}$ 和每个 $A\\in\\mathbb{C}^{n\\times n}$，令 $D=\\operatorname{diag}(d)$，并定义$$M_D(A)=\\{T(A)\\mid T:\\mathbb{C}^{n\\times n}\\to\\mathbb{C}^{n\\times n}\\text{ 为量子信道且 }T(D)=D\\}.$$\n\n在 $M_D(A)$ 中，若存在满足 $UD=DU$ 的酉矩阵 $U$ 使 $X=UYU^*$，则称 $X$ 与 $Y$ 等价。对所有这样的 $n$、$d$ 和 $A$，$M_D(A)$ 的极点等价类是否总是有限个？",
+      "title": "vom Ende 的矩阵 D-主序极点等价类有限性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184608-1C4A-VomEndeDMajorizationExtremeClasses",
+  "review_scope": {
+    "boundary_cases": "The target includes n equal to one, repeated positive weights, arbitrary total weight, and degenerate reachable sets. The citation extends the hypothetical target to the unique empty matrix by giving one representative.",
+    "correspondence": {
+      "conclusion": "For every such n, d and A, there exists a finite set such that every real extreme point of M_D(A) is related to one member by a unitary commuting with D.",
+      "correspondence": "Fin n fixes the two matrix axes and the vector index. The CPTP and diagonal-fixing equalities define reachability. Real extreme points and commuting-unitary witnesses encode exactly the finite number of orbits.",
+      "definitions": "A channel is a complex-linear completely positive trace-preserving endomorphism. M_D(A) consists of its possible outputs at A when it fixes D, and the quotient uses conjugation by unitaries commuting with D.",
+      "hypotheses": "For each positive finite n, d is an arbitrary entrywise positive real vector and D is its diagonal matrix. A is an arbitrary complex square matrix of dimension n.",
+      "reviewer": "site-review-FK_KHr_H283geGAf2i2-6f52OPhDVEtatbz3C5C0OIc",
+      "scope": "This target covers the affirmative finiteness assertion in Section 5 on page 21. The fixed later refutation and the other outlook proposals are recorded at their own coordinates.",
+      "source_statement": "The final question in the unitary-equivalence paragraph of Section 5 asks whether M_D(A) has finitely many extreme points after factoring out the displayed unitary equivalents."
+    },
+    "dependencies": "The source uses the channel definition after Lemma 2.2, Definition 4.3 and its diagonal reduction, equation (9), and the real convexity in Theorem 4.10(i). The Lean target imports Mathlib for tensor amplification, matrices and extreme points.",
+    "domains": "Finite-dimensional complex matrix spaces are indexed by Fin n. The fixed diagonal is given by a real weight vector, and the underlying real scalar action defines extremality.",
+    "nonvacuity": "The identity channel witnesses reachability of A from itself for all allowed triples. In particular an input equal to D has a singleton reachable set, whose sole point is extreme.",
+    "preparer": "site-publication-357368627070adc3390cdc1a2468404bd801cd5b",
+    "reviewer": "site-review-FK_KHr_H283geGAf2i2-6f52OPhDVEtatbz3C5C0OIc",
+    "source_sha256": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae",
+    "target_digest": "576f5e1506ceb33ce3d850db0d7db34cd331e127ce40c46deee27047043ce46d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik vom Ende"
+    ],
+    "locator": "arXiv:2004.05613v4, §5, Conclusion and Outlook, p. 21, the displayed commuting-unitary equivalence and the following finiteness question.",
+    "path": "README.md",
+    "prior_credit": "Frederik vom Ende asks the question in §5. The proof of Theorem 4.9(ii) in the same paper establishes reachability of every density matrix from a minimum-weight basis state in the trace-one setting. TrureTuring’s fixed result refutes the finiteness assertion in dimension two by establishing an infinite family of extreme points in distinct commuting-unitary classes.",
+    "revision": "357368627070adc3390cdc1a2468404bd801cd5b",
+    "sha256": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae"
+  },
+  "source_digest": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae",
+  "sources": {
+    "README.md": {
+      "sha256": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ComplexOrder MatrixOrder\n\n/-- The amplification of a complex linear matrix map by the identity on\n    matrices indexed by Fin m, expressed in the matrix-unit bases. -/\nnoncomputable def VomEndeDMajorization.amplification {n : ℕ}\n    (T : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) (m : ℕ) :\n    Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ →ₗ[ℂ]\n      Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ :=\n  let basis := Module.Basis.tensorProduct (Matrix.stdBasis ℂ (Fin n) (Fin n))\n    (Matrix.stdBasis ℂ (Fin m) (Fin m))\n  let coefficients := LinearMap.toMatrix basis basis (TensorProduct.map T LinearMap.id)\n  let reindex := Equiv.prodProdProdComm (Fin n) (Fin n) (Fin m) (Fin m)\n  Matrix.toLin (Matrix.stdBasis ℂ (Fin n × Fin m) (Fin n × Fin m))\n    (Matrix.stdBasis ℂ (Fin n × Fin m) (Fin n × Fin m))\n    (Matrix.reindex reindex reindex coefficients)\n\n/-- Quantum channels preserve positive semidefiniteness at every amplification\n    and preserve the trace on every input. -/\ndef VomEndeDMajorization.IsCPTP {n : ℕ}\n    (T : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  (∀ (m : ℕ) ⦃X : Matrix (Fin n × Fin m) (Fin n × Fin m) ℂ⦄,\n    X.PosSemidef → (VomEndeDMajorization.amplification T m X).PosSemidef) ∧\n  ∀ X, Matrix.trace (T X) = Matrix.trace X\n\n/-- The matrices reachable from A by a channel fixing the diagonal matrix D. -/\ndef VomEndeDMajorization.majorizationSet {n : ℕ} (d : Fin n → ℝ)\n    (A : Matrix (Fin n) (Fin n) ℂ) : Set (Matrix (Fin n) (Fin n) ℂ) :=\n  {X | ∃ T : Matrix (Fin n) (Fin n) ℂ →ₗ[ℂ] Matrix (Fin n) (Fin n) ℂ,\n    VomEndeDMajorization.IsCPTP T ∧ T A = X ∧\n      T (Matrix.diagonal (fun i => (d i : ℂ))) = Matrix.diagonal (fun i => (d i : ℂ))}\n\n/-- The affirmative form of the finiteness question in vom Ende's Section 5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 0 < n →\n    ∀ (d : Fin n → ℝ), (∀ i, 0 < d i) →\n      ∀ A : Matrix (Fin n) (Fin n) ℂ,\n        ∃ F : Finset (Matrix (Fin n) (Fin n) ℂ),\n          ∀ X ∈ Set.extremePoints ℝ (VomEndeDMajorization.majorizationSet d A),\n            ∃ Y ∈ F, ∃ U ∈ Matrix.unitaryGroup (Fin n) ℂ,\n              U * Matrix.diagonal (fun i => (d i : ℂ)) =\n                Matrix.diagonal (fun i => (d i : ℂ)) * U ∧\n              X = U * Y * star U\n",
+    "state": "preparing",
+    "target_digest": "576f5e1506ceb33ce3d850db0d7db34cd331e127ce40c46deee27047043ce46d"
+  },
+  "target_id": "proposition"
+}
