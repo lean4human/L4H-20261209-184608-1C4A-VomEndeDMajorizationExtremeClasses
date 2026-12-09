@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184608-1C4A-VomEndeDMajorizationExtremeClasses",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $n$, every $d\\in\\mathbb{R}_{>0}^{n}$ and every $A\\in\\mathbb{C}^{n\\times n}$, set $D=\\operatorname{diag}(d)$ and $$M_D(A)=\\{T(A)\\mid T:\\mathbb{C}^{n\\times n}\\to\\mathbb{C}^{n\\times n}\\text{ is a quantum channel and }T(D)=D\\}.$$\n\nOn $M_D(A)$, identify $X$ and $Y$ if $X=UYU^*$ for some unitary $U$ with $UD=DU$. Does the set of extreme points of $M_D(A)$ have finitely many equivalence classes for every such $n$, $d$ and $A$?",
+          "title": "Vom Ende’s finiteness question for extreme classes in matrix D-majorization",
+          "value": "The question asks whether identifying outputs related by the unitaries that fix $D$ gives a finite list of extreme classes for every matrix reachable set."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$、每个 $d\\in\\mathbb{R}_{>0}^{n}$ 和每个 $A\\in\\mathbb{C}^{n\\times n}$，令 $D=\\operatorname{diag}(d)$，并定义$$M_D(A)=\\{T(A)\\mid T:\\mathbb{C}^{n\\times n}\\to\\mathbb{C}^{n\\times n}\\text{ 为量子信道且 }T(D)=D\\}.$$\n\n在 $M_D(A)$ 中，若存在满足 $UD=DU$ 的酉矩阵 $U$ 使 $X=UYU^*$，则称 $X$ 与 $Y$ 等价。对所有这样的 $n$、$d$ 和 $A$，$M_D(A)$ 的极点等价类是否总是有限个？",
+          "title": "vom Ende 的矩阵 D-主序极点等价类有限性问题",
+          "value": "此题询问将保持 $D$ 的酉变换所关联的输出视为等价后，每个矩阵可达集的极点能否由有限个等价类描述。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik vom Ende"
+        ],
+        "locator": "arXiv:2004.05613v4, §5, Conclusion and Outlook, p. 21, the displayed commuting-unitary equivalence and the following finiteness question.",
+        "path": "README.md",
+        "prior_credit": "Frederik vom Ende asks the question in §5. The proof of Theorem 4.9(ii) in the same paper establishes reachability of every density matrix from a minimum-weight basis state in the trace-one setting. TrureTuring’s fixed result refutes the finiteness assertion in dimension two by establishing an infinite family of extreme points in distinct commuting-unitary classes.",
+        "revision": "357368627070adc3390cdc1a2468404bd801cd5b",
+        "sha256": "7b0dfe5c8ca903d8cb40c40f0a98dd431b4d9a051e421986d144792e583cd9ae"
+      },
+      "state": "preparing",
+      "target_digest": "576f5e1506ceb33ce3d850db0d7db34cd331e127ce40c46deee27047043ce46d"
+    }
+  }
 }
