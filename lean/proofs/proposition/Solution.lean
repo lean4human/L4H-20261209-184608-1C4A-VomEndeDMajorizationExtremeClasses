@@ -2,6 +2,7 @@
 import Target
 import D5.S3.Quantum.QuantumChannels.DMajorizationExtremeClassInfinitude
 
+set_option maxRecDepth 4096 in
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
   apply D5.S3.Quantum.QuantumChannels.DMajorizationExtremeClassInfinitude.result
